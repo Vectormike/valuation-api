@@ -1,0 +1,11 @@
+{
+  "database-client.connections": [
+    {
+      "name": "Autochek SQLite",
+      "type": "sqlite",
+      "database": "/Users/victorjonah/Desktop/Projects/autochek-backend/autochek.db",
+      "readonly": true
+    }
+  ]
+}
+
