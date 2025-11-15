@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATABASE_PATH=/app/data/autochek.db
+      - RAPIDAPI_KEY=${RAPIDAPI_KEY:-}
+      - RAPIDAPI_HOST=${RAPIDAPI_HOST:-vin-lookup-by-jack-roe.p.rapidapi.com}
+      - MIN_CREDIT_SCORE=${MIN_CREDIT_SCORE:-600}
+      - MAX_LOAN_TO_VALUE=${MAX_LOAN_TO_VALUE:-0.8}
+      - MIN_VEHICLE_VALUE=${MIN_VEHICLE_VALUE:-5000}
+      - MAX_LOAN_AMOUNT=${MAX_LOAN_AMOUNT:-100000}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/api/v1/vehicles"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
