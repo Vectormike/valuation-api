@@ -8,12 +8,14 @@ import { LoansModule } from './modules/loans/loans.module';
 import { OffersModule } from './modules/offers/offers.module';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { LoggingInterceptor } from './common/interceptors/logging.interceptor';
+import { AppController } from './app.controller';
 import { Vehicle } from './entities/vehicle.entity';
 import { Valuation } from './entities/valuation.entity';
 import { LoanApplication } from './entities/loan-application.entity';
 import { Offer } from './entities/offer.entity';
 
 @Module({
+  controllers: [AppController],
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
